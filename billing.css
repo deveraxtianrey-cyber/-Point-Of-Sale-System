@@ -445,23 +445,26 @@ input, button { outline: none; font-size: 1em; }
 
 	.main-content { padding: 14px !important; overflow: visible; }
 
-	.left-column, .right-column { min-width: 0; max-width: none; width: 100%; margin: 0; padding: 0 12px; height: auto; }
-	.left-column { order: 1; }
-	.right-column { order: 2; margin-bottom: 16px; }
+	.left-column, .right-column { min-width: 0; max-width: none; height: auto; }
+	.left-column { order: 1; flex: 0 0 auto; width: 100%; margin: 0; padding: 0 12px; }
+	.right-column { order: 2; flex: 0 0 auto; width: calc(100% - 24px); margin: 0 12px 16px; padding: 14px; }
 
 	.section { border-radius: 8px; }
 
 	.categories-list { height: auto; overflow-x: auto; display: flex; flex-wrap: nowrap; }
 	.category-btn { min-width: 80px; flex: 0 0 auto; }
 
-	.section-items { height: auto; max-height: 55vh; }
-	.items-grid { grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); }
+	.section-items { flex: 0 0 auto; height: auto; min-height: 220px; max-height: 55vh; }
+	.section-items .items-grid { flex: 1 1 auto; min-height: 160px; max-height: 46vh; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); }
 
-	.bill-top { max-height: 240px; }
-	.totals { margin-top: 10px; }
+	.bill-top { flex: 0 0 auto; min-height: 44px; max-height: 180px; }
+	.bill-bottom { flex: 0 0 auto; margin-top: 8px; }
+	.totals { margin-top: 6px; padding: 8px 12px; }
+	.totals .row { padding: 4px 0; }
+	.kp { min-height: 36px; padding: 8px; font-size: 16px; }
+	.checkout-row .btn { min-height: 42px; width: 100%; }
 
 	table { width: 100%; }
 	.checkout-row { flex-direction: row; gap: 8px; }
-	.checkout-row .btn { width: 100%; }
 }
 

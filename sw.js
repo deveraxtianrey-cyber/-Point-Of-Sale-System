@@ -1,5 +1,5 @@
 // sw.js — Offline-first Service Worker for POS PWA
-const CACHE_NAME = 'pos-pwa-v1';
+const CACHE_NAME = 'pos-pwa-v3';
 
 const PRECACHE_ASSETS = [
   './',
