@@ -1,0 +1,100 @@
+/* Dashboard styles - minimal, follows project theme variables */
+:root {
+    --bg: #f4f6f8;
+    --panel: #ffffff;
+    --text: #e6f8ff;
+    --muted: #ffffff;
+    --primary: #0b76ff;
+    --primary-dark: #0069d9;
+}
+
+/* Dark mode removed - use default variables only */
+
+
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #06031a;
+    padding: clamp(14px, 2.5vw, 24px);
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+
+.summary-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+.header-row {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-bottom:10px;
+}
+.store-info { display:flex;flex-direction:column }
+.store-name { font-weight:700;font-size:16px }
+.store-meta { color:var(--muted);font-size:13px }
+.header-actions { display:flex;gap:8px }
+.summary-card {
+    flex: 1 1 180px;
+    min-width: 160px;
+    background: #0b1b2b;
+    padding: 14px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.summary-card .label { color: var(--muted); font-size: 13px }
+.summary-card .value { font-size: 20px; font-weight: 700 }
+
+.controls { display:flex;gap:12px;align-items: end ;flex-wrap:wrap;margin-bottom:12px; }
+.controls label { display:flex;flex-direction:column;gap:6px; }
+.controls input[type=date] {
+    padding:8px 12px;
+    border:1px solid #cfd8dc;
+    border-radius:6px;
+    background: #fff;
+    color: #222;
+    min-width:160px;
+    height:40px;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+/* Ensure the calendar icon is visible and not inverted by theme filters */
+.controls input[type=date]::-webkit-calendar-picker-indicator {
+    filter: none;
+    opacity: 1;
+}
+.controls input[type=date]::-ms-clear,
+.controls input[type=date]::-ms-expand { display: inline; }
+
+.actions { display:flex; gap:8px; flex-wrap:wrap; width: auto; }
+.btn { padding:8px 14px; border-radius:6px; border:1px solid #0b76ff; background:#0b1b2b; cursor:pointer; white-space:nowrap; }
+.btn.primary { background: var(--primary); color:#fff; border-color:var(--primary) }
+
+#report-table { width:100%; border-collapse:collapse; }
+#report-table th, #report-table td { padding:8px;border-bottom:1px solid #eee;text-align:right }
+#report-table th { text-align:left;background: #0b1b2b; color: var(--text); }
+#report-table tfoot td { font-weight:700 }
+
+/* Prevent the report area from overflowing the page; allow internal scrolling */
+#report-area {
+    max-height: min(55vh, 520px);
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-right: 6px; /* space for potential scrollbar */
+}
+
+/* Keep table readable inside a constrained area */
+#report-area table { width: 100%; border-collapse: collapse; table-layout: auto; }
+#report-area td, #report-area th { white-space: nowrap; }
+#report-area table tbody td { overflow: hidden; text-overflow: ellipsis; }
+
+.muted { color: var(--muted) }

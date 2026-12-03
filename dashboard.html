@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06031a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Dashboard - Sales Report</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="billing.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="vendor/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <div class="billing-container">
+    <nav class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-logo">
+        <img src="navImg/logo.png" alt="Store logo" style="width:100%;height:auto;">
+      </div>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="billing.html" title="Billing">
+              <img src="navImg/billing.png" alt="Billing" style="width:56px;height:56px;border-radius:14px;">
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="add_item.html" title="Stock">
+              <img src="navImg/stock.png" alt="Stock" style="width:56px;height:56px;border-radius:14px;">
+          </a>
+        </li>
+        <li class="nav-item active">
+          <a href="dashboard.html" title="Dashboard">
+              <img src="navImg/dashboard.png" alt="Dashboard" style="width:56px;height:56px;border-radius:14px;">
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="settings.html" title="Settings">
+              <img src="navImg/settings.png" alt="Settings" style="width:56px;height:56px;border-radius:14px;">
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <main class="main-content" style="flex:1;padding:28px;">
+      <div class="container">
+        <div class="header-row">
+          <div class="store-info">
+            <div class="store-name" id="store-name">Store Name</div>
+            <div class="store-meta small" id="store-meta">Address · Phone · Email</div>
+          </div>
+        </div>
+
+        <h1>Sales Report</h1>
+        <div class="summary-row">
+          <div class="summary-card">
+            <div class="label">Today's Sales</div>
+            <div class="value" id="today-count">0</div>
+          </div>
+          <div class="summary-card">
+            <div class="label">Total Bill</div>
+            <div class="value" id="today-total">0.00</div>
+          </div>
+          <div class="summary-card">
+            <div class="label">Average Bill</div>
+            <div class="value" id="today-avg">0.00</div>
+          </div>
+          <div class="summary-card">
+            <div class="label">Items Sold</div>
+            <div class="value" id="today-items">0</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <label>Start Date
+            <input type="date" id="start-date">
+          </label>
+          <label>End Date
+            <input type="date" id="end-date">
+          </label>
+          <div class="actions">
+            <button id="filter" class="btn">Filter</button>
+            <button id="export" class="btn">Export CSV</button>
+            <button id="day-end" class="btn primary">Day End Print</button>
+          </div>
+        </div>
+
+        <div id="report-area">
+          <table id="report-table">
+            <thead>
+              <tr>
+                <th>Sale ID</th>
+                <th>Date</th>
+                <th>Subtotal</th>
+                <th>Discount</th>
+                <th>Total</th>
+                <th>Paid</th>
+                <th>Balance</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="2">Totals</td>
+                <td id="tot-sub">0.00</td>
+                <td id="tot-dis">0.00</td>
+                <td id="tot-tot">0.00</td>
+                <td id="tot-paid">0.00</td>
+                <td id="tot-bal">0.00</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="db.js"></script>
+  <script src="auth.js"></script>
+  <script>window.PosAuth && window.PosAuth.requireAdmin();</script>
+  <script src="dashboard.js"></script>
+  <script src="pwa.js"></script>
+</body>
+</html>

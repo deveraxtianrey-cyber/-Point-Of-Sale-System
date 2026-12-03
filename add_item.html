@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06031a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Add Stock Item</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="billing.css">
+  <link rel="stylesheet" href="add_item.css">
+  <script src="vendor/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <div class="billing-container">
+    <nav class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-logo">
+        <img src="navImg/logo.png" alt="Store logo" style="width:100%;height:auto;">
+      </div>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="billing.html" title="Billing">
+              <img src="navImg/billing.png" alt="Billing" style="width:56px;height:56px;border-radius:14px;">
+          </a>
+        </li>
+        <li class="nav-item active">
+          <a href="add_item.html" title="Stock">
+              <img src="navImg/stock.png" alt="Stock" style="width:56px;height:56px;border-radius:14px;">
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="dashboard.html" title="Dashboard">
+              <img src="navImg/dashboard.png" alt="Dashboard" style="width:56px;height:56px;border-radius:14px;">
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="settings.html" title="Settings">
+              <img src="navImg/settings.png" alt="Settings" style="width:56px;height:56px;border-radius:14px;">
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <main class="main-content" style="flex:1;padding:28px;">
+      <div class="container">
+        <h1>Add Stock Item</h1>
+        <form id="stockForm" enctype="multipart/form-data">
+          <label>Category
+            <input type="text" name="category" id="category" list="category-list" placeholder="Select or type a category" autocomplete="off" required>
+            <datalist id="category-list"></datalist>
+          </label>
+          <label>Name
+            <input type="text" name="name" id="name" required>
+          </label>
+          <label>Price
+            <input type="number" name="price" id="price" step="0.01" min="0" required>
+          </label>
+          <label>Image
+            <input type="file" name="image" id="image" accept="image/*" required>
+          </label>
+          <button type="submit">Save</button>
+        </form>
+      </div>
+    </main>
+  </div>
+  <script src="db.js"></script>
+  <script src="auth.js"></script>
+  <script>window.PosAuth && window.PosAuth.requireAdmin();</script>
+  <script src="script.js"></script>
+  <script src="pwa.js"></script>
+    <!-- Removed theme.js as dark mode is no longer supported -->
+</body>
+</html>

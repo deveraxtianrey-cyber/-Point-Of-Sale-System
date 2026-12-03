@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Receipt</title>
+  <link rel="stylesheet" href="receipt.css">
+  <style>
+    /* Inline receipt styles (center everything) */
+    body { font-family: Arial, Helvetica, sans-serif; font-size:12px; padding:18px; color:#000; background:#fff; text-align:center; }
+    .receipt { max-width:420px; margin:0 auto; text-align:center; }
+    table { width:100%; border-collapse:collapse; margin:8px 0 12px; }
+    th, td { padding:6px; border-bottom:1px solid #ddd; text-align:center; }
+    .small { display:flex; flex-direction:row; align-items:center; justify-content:center; gap:8px; font-size:11px; color:#333; margin-top:4px; }
+    .shop-info .name { font-weight:700; font-size:14px; color:#000; }
+    .shop-info .address, .shop-info .contact { font-size:12px; color:#333; }
+    .totals-block { max-width:320px; margin:12px auto 0; text-align:center; }
+    .totals-block .label { display:block; }
+    .totals-block .value { display:block; font-weight:700; }
+    .totals-block .big { display:flex; flex-direction:row; align-items:center; justify-content:center; gap:8px; font-weight:700; font-size:14px; margin:8px; }
+    @media print { body { padding:8px } .small { font-size:10px } }
+  </style>
+</head>
+<body>
+  <div id="receipt-root" class="receipt">
+    <p>Loading receipt...</p>
+  </div>
+
+  <script src="db.js"></script>
+  <script>
+    (async function () {
+      const root = document.getElementById('receipt-root');
+      const params = new URLSearchParams(window.location.search);
+      const saleId = parseInt(params.get('sale_id'), 10);
+
+      if (!saleId || saleId <= 0) {
+        root.innerHTML = '<h3>Invalid sale id</h3>';
+        return;
+      }
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function fmt(n) {
+        return Number(n || 0).toFixed(2);
+      }
+
+      function formatOrderType(type) {
+        return String(type || 'dine-in')
+          .replace(/-/g, ' ')
+          .replace(/\b\w/g, c => c.toUpperCase());
+      }
+
+      try {
+        const result = await window.PosDB.getSaleWithItems(saleId);
+        if (!result) {
+          root.innerHTML = '<h3>Sale not found</h3>';
+          return;
+        }
+
+        const { sale, items } = result;
+        document.title = 'Receipt #' + sale.id;
+
+        let storeInfo = {};
+        try {
+          storeInfo = JSON.parse(localStorage.getItem('store_info') || '{}') || {};
+        } catch (e) {}
+
+        const currency = params.get('currency') || storeInfo.currency || '$';
+        const shopName = params.get('shop_name') || storeInfo.name || '';
+        const shopAddress = params.get('shop_address') || storeInfo.address || '';
+        const shopPhone = params.get('shop_phone') || storeInfo.phone || '';
+
+        const itemRows = items.map(it => `
+          <tr>
+            <td>${esc(it.name)}</td>
+            <td style="text-align:center">${esc(it.qty)}</td>
+            <td class="right">${esc(currency)} ${fmt(it.unit_price)}</td>
+            <td class="right">${esc(currency)} ${fmt(it.total_price)}</td>
+          </tr>
+        `).join('');
+
+        root.innerHTML = `
+          <h2>Receipt</h2>
+          <div class="shop-info">
+            ${shopName ? `<div class="name">${esc(shopName)}</div>` : ''}
+            ${shopAddress ? `<div class="address">${esc(shopAddress)}</div>` : ''}
+            <div class="contact">
+              ${shopPhone ? `<span class="phone">${esc(shopPhone)}</span>` : ''}
+            </div>
+          </div>
+          <div class="meta small" style="flex-direction: column;">
+            <div>Sale ID: ${esc(sale.id)} | Date: ${esc(sale.created_at)}</div>
+            <div>Order#: ${esc(sale.order_number)}</div>
+          </div>
+          <div class="meta small">Order: ${esc(formatOrderType(sale.order_type))}</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th style="width:60px;text-align:center">Qty</th>
+                <th style="width:90px;text-align:right">Price</th>
+                <th style="width:90px;text-align:right">Total</th>
+              </tr>
+            </thead>
+            <tbody>${itemRows}</tbody>
+          </table>
+          <div class="totals-block">
+            <div class="small"><span class="label">Subtotal:</span> <span class="value">${esc(currency)} ${fmt(sale.subtotal)}</span></div>
+            <div class="small"><span class="label">Discount:</span> <span class="value">${esc(currency)} ${fmt(sale.discount)}</span></div>
+            <div class="big"><span class="label">Total:</span> <span class="value">${esc(currency)} ${fmt(sale.total)}</span></div>
+            <div class="small"><span class="label">Paid:</span> <span class="value">${esc(currency)} ${fmt(sale.paid)}</span></div>
+            <div class="small"><span class="label">Balance:</span> <span class="value">${esc(currency)} ${fmt(sale.balance)}</span></div>
+          </div>
+          <div style="clear:both;margin-top:24px;text-align:center" class="small">Thank you</div>
+        `;
+
+        window.focus();
+        window.print();
+      } catch (err) {
+        root.innerHTML = `<h3>Error loading receipt: ${esc(err && err.message ? err.message : 'Unknown error')}</h3>`;
+      }
+    })();
+  </script>
+</body>
+</html>

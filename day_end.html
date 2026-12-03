@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Day End Report</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;font-size:12px;padding:18px}
+    h2{text-align:center;margin:0 0 8px}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:6px;border-bottom:1px solid #ddd}
+    .right{text-align:right}
+    .small{font-size:11px;color:#666}
+  </style>
+</head>
+<body>
+  <h2>Day End Sales Report</h2>
+  <div id="report-date" class="meta small"></div>
+  <table>
+    <thead>
+      <tr>
+        <th>Sale ID</th>
+        <th>Date</th>
+        <th style="text-align:right">Subtotal</th>
+        <th style="text-align:right">Discount</th>
+        <th style="text-align:right">Total</th>
+        <th style="text-align:right">Paid</th>
+        <th style="text-align:right">Balance</th>
+      </tr>
+    </thead>
+    <tbody id="sales-body"></tbody>
+  </table>
+
+  <div id="totals-box" style="margin-top:12px;max-width:420px;float:right">
+    <div class="small">Subtotal: <span class="right" id="tot-subtotal">0.00</span></div>
+    <div class="small">Discount: <span class="right" id="tot-discount">0.00</span></div>
+    <div style="font-weight:700">Total: <span class="right" id="tot-total">0.00</span></div>
+    <div class="small">Paid: <span class="right" id="tot-paid">0.00</span></div>
+    <div class="small">Balance: <span class="right" id="tot-balance">0.00</span></div>
+  </div>
+
+  <div style="clear:both;margin-top:40px;text-align:center" class="small">End of Day</div>
+
+  <script src="db.js"></script>
+  <script>
+    (async function () {
+      const today = window.PosDB.getLocalDateString();
+      document.title = 'Day End Report - ' + today;
+      document.getElementById('report-date').textContent = 'Date: ' + today;
+
+      function fmt(n) {
+        return Number(n || 0).toFixed(2);
+      }
+
+      try {
+        const resp = await window.PosDB.getSalesReport(today, today, { asc: true });
+        const sales = resp.sales || [];
+        const tbody = document.getElementById('sales-body');
+        const totals = { subtotal: 0, discount: 0, total: 0, paid: 0, balance: 0 };
+
+        sales.forEach(s => {
+          const tr = document.createElement('tr');
+          const cells = [
+            { text: s.id, right: false },
+            { text: s.created_at, right: false },
+            { text: fmt(s.subtotal), right: true },
+            { text: fmt(s.discount), right: true },
+            { text: fmt(s.total), right: true },
+            { text: fmt(s.paid), right: true },
+            { text: fmt(s.balance), right: true }
+          ];
+          cells.forEach(c => {
+            const td = document.createElement('td');
+            if (c.right) td.className = 'right';
+            td.textContent = c.text;
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+
+          totals.subtotal += Number(s.subtotal || 0);
+          totals.discount += Number(s.discount || 0);
+          totals.total += Number(s.total || 0);
+          totals.paid += Number(s.paid || 0);
+          totals.balance += Number(s.balance || 0);
+        });
+
+        document.getElementById('tot-subtotal').textContent = fmt(totals.subtotal);
+        document.getElementById('tot-discount').textContent = fmt(totals.discount);
+        document.getElementById('tot-total').textContent = fmt(totals.total);
+        document.getElementById('tot-paid').textContent = fmt(totals.paid);
+        document.getElementById('tot-balance').textContent = fmt(totals.balance);
+
+        window.focus();
+        window.print();
+      } catch (err) {
+        document.getElementById('sales-body').innerHTML =
+          '<tr><td colspan="7">Failed to load day end report</td></tr>';
+      }
+    })();
+  </script>
+</body>
+</html>

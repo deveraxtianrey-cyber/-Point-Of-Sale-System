@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06031a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Billing</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link id="billing-css" rel="stylesheet" href="billing.css">
+  <script src="vendor/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <div class="billing-container">
+    <nav class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-logo">
+        <img src="navImg/logo.png" alt="Store logo" style="width:100%;height:auto;">
+      </div>
+      <ul class="nav-list">
+        <li class="nav-item active">
+          <a href="billing.html" title="Billing">
+              <img src="navImg/billing.png" alt="Billing" style="width:56px;height:56px;border-radius:14px;">
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="add_item.html" title="Stock">
+              <img src="navImg/stock.png" alt="Stock" style="width:56px;height:56px;border-radius:14px;">
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="dashboard.html" title="Dashboard">
+              <img src="navImg/dashboard.png" alt="Dashboard" style="width:56px;height:56px;border-radius:14px;">
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="settings.html" title="Settings">
+              <img src="navImg/settings.png" alt="Settings" style="width:56px;height:56px;border-radius:14px;">
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <!-- Left column: categories (top) and items (below) -->
+    <div class="left-column">
+      <section id="section-categories" class="section section-categories">
+        <div class="categories-header">
+          <h2>CATEGORIES</h2>
+          <div class="category-search">
+            <input id="category-search" type="search" placeholder="Search items or categories..." autocomplete="off" />
+            <img src="navImg/test.png" alt="Search" class="search-icon" style="width: 5%;" />
+          </div>
+        </div>
+        <div id="categories-list" class="categories-list">
+          <!-- category buttons will be injected here -->
+        </div>
+      </section>
+
+      <section id="section-items" class="section section-items">
+        <h2>ITEMS</h2>
+        <div id="items-grid" class="items-grid">
+          <!-- item cards will be injected here in Step 2 -->
+        </div>
+      </section>
+    </div>
+
+    <!-- Right column: bill -->
+    <aside id="section-bill" class="right-column section section-bill">
+      <div class="bill-header" style="display:flex;justify-content:space-between;align-items:center">
+        <h2 style="margin:0">Bill</h2>
+        <div id="order-no" class="order-no">#---</div>
+      </div>
+      <div id="bill-top" class="bill-top">
+        <div id="bill-items" class="bill-items">
+          <!-- bill line items will be injected here -->
+        </div>
+      </div>
+      <div id="bill-bottom" class="bill-bottom">
+        <div class="totals">
+          <div class="row"><span>Subtotal</span><span id="subtotal">0.00</span></div>
+          <div class="row"><span>Discount</span>
+            <div class="discount-controls" style="display:flex;gap:8px;align-items:center;">
+              <button type="button" id="discount-decrease" class="btn">-5%</button>
+              <div id="discount-pct">0%</div>
+              <button type="button" id="discount-increase" class="btn">+5%</button>
+            </div>
+          </div>
+          <div class="row total-row"><span>Total</span><span id="total">0.00</span></div>
+          <div class="row"><span>Cash</span><input type="text" id="cash" value="0.00" readonly></div>
+          <div class="row"><span>Balance</span><span id="balance">0.00</span></div>
+        </div>
+
+        <div class="order-type">
+          <button type="button" class="order-type-btn active" data-type="dine-in">Dine In</button>
+          <button type="button" class="order-type-btn" data-type="takeout">Takeout</button>
+        </div>
+
+        <div class="keypad">
+          <div class="kp-row"><button type="button" class="kp">7</button><button type="button" class="kp">8</button><button type="button" class="kp">9</button></div>
+          <div class="kp-row"><button type="button" class="kp">4</button><button type="button" class="kp">5</button><button type="button" class="kp">6</button></div>
+          <div class="kp-row"><button type="button" class="kp">1</button><button type="button" class="kp">2</button><button type="button" class="kp">3</button></div>
+          <div class="kp-row"><button type="button" class="kp">.</button><button type="button" class="kp">0</button><button type="button" class="kp kp-back">⌫</button></div>
+        </div>
+
+        <div class="checkout-row">
+          <button type="button" id="clear-bill" class="btn">Clear</button>
+          <button type="button" id="checkout" class="btn primary">Checkout</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="db.js"></script>
+  <script src="billing.js"></script>
+  <script src="pwa.js"></script>
+  <!-- theme.js removed - dark mode disabled -->
+</body>
+</html>

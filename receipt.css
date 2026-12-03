@@ -1,0 +1,80 @@
+/* Per-page CSS for receipt.php (print-friendly) */
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  padding: 18px;
+  color: #000;
+  background: #fff;
+}
+
+
+/* Centered receipt layout */
+.receipt {
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.shop-info { margin: 6px 0 10px; text-align: center; color: #333; }
+.shop-info .name { font-weight:700; font-size:14px; color: #000; }
+.shop-info .address { font-size:12px; margin-top:4px; }
+.shop-info .contact { font-size:12px; margin-top:4px; color: #333; }
+.shop-info .contact span { display:inline-block; margin:0 6px }
+
+h2 {
+  text-align: center;
+  margin: 0 0 8px;
+}
+
+.meta {
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 12px;
+}
+
+th,
+td {
+  padding: 6px;
+  border-bottom: 1px solid #ddd;
+  font-size: 12px;
+}
+
+.right {
+  text-align: right;
+}
+
+.small {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 11px;
+  color: #333;
+}
+
+.totals-block { max-width: 320px; margin: 12px auto 0; text-align: left; }
+.totals-block .label { float: left; }
+.totals-block .value { float: right; }
+.totals-block .big {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 8px;
+}
+.totals-block:after { content: ''; display: block; clear: both; }
+
+@media print {
+  body { padding: 8px; }
+  .small { font-size: 10px; }
+}

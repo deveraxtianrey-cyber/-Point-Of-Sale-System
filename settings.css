@@ -1,0 +1,180 @@
+/* Minimal per-page CSS for settings.html */
+
+:root {
+	--bg: #f4f6f8;
+	--panel: #ffffff;
+	--muted: #666666;
+	--text: #e6f8ff;
+	--primary: #0b1b2b;
+	--primary-dark: #0069d9;
+}
+
+/* Dark mode removed - use default variables only */
+
+
+
+.container {
+	width: 100%;
+	max-width: 900px;
+	margin: 0 auto;
+	background: #06031a;
+	padding: clamp(16px, 2.5vw, 28px);
+	border-radius: 10px;
+	box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.settings-grid-2 {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 16px;
+	align-items: start;
+}
+
+.settings-grid-3 {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 16px;
+	align-items: start;
+}
+
+.settings-actions {
+	margin-top: 12px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+}
+
+h1 {
+	margin-top: 0;
+	font-size: 20px;
+}
+
+.section {
+	background: #06031a;
+	padding: 12px;
+	border-radius: 8px;
+	box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+}
+
+label {
+	display: block;
+	margin-bottom: 8px;
+	color: var(--text);
+}
+
+input[type=text],
+input[type=email],
+input[type=password],
+select,
+textarea {
+	display: block;
+	width: 100%;
+	padding: 8px;
+	margin-top: 6px;
+	border: 1px solid #cfd8dc;
+	border-radius: 4px;
+	background: transparent;
+	color: var(--text);
+}
+
+/* Style specifically the currency select for high-contrast theme */
+#currency {
+	background: #0b1b2b;
+	color: #e6f8ff;
+	border: 1px solid #0b1b2b;
+	padding: 8px;
+	border-radius: 4px;
+	-webkit-text-fill-color: #e6f8ff; /* Safari/WebKit */
+}
+
+#currency option {
+	background: #0b1b2b;
+	color: #e6f8ff;
+}
+
+#currency::-ms-expand { filter: none; }
+
+.btn {
+	padding: 10px 14px;
+	border-radius: 6px;
+	border: 1px solid #cfd8dc;
+	background: var(--primary);
+	cursor: pointer;
+	color: var(--text);
+}
+
+.btn.primary {
+	background: var(--primary);
+	color: #0b76ff;
+	border-color: #0b76ff;
+}
+
+#store-preview {
+	margin-top: 12px;
+	padding: 12px;
+	border-radius: 6px;
+	background: #0b1b2b;
+	color: var(--text);
+}
+
+.small {
+		color: var(--text);
+}
+
+/* Confirmation Modal */
+.modal-backdrop {
+	position: fixed;
+	inset: 0;
+	background: rgba(2, 6, 18, 0.78);
+	display: none;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	z-index: 1000;
+}
+.modal-backdrop.open {
+	display: flex;
+}
+.modal-card {
+	width: 100%;
+	max-width: 420px;
+	background: #06031a;
+	color: var(--text);
+	border: 1px solid rgba(255, 107, 107, 0.45);
+	border-radius: 12px;
+	padding: 22px;
+	box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+.modal-card h2 {
+	margin: 0 0 8px;
+	font-size: 18px;
+	color: #ff6b6b;
+}
+.modal-card p {
+	margin: 0 0 14px;
+	font-size: 13px;
+	line-height: 1.5;
+	color: #cfe8ff;
+}
+.modal-error {
+	min-height: 18px;
+	margin: 6px 0 10px;
+	font-size: 13px;
+	color: #ff6b6b;
+}
+.modal-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+	margin-top: 12px;
+}
+.btn.danger {
+	background: #d93025;
+	border-color: #d93025;
+	color: #fff;
+}
+.btn.danger:hover {
+	background: #b72219;
+}
+

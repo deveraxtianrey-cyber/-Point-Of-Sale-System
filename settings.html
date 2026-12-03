@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06031a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Settings</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="billing.css">
+  <link rel="stylesheet" href="settings.css">
+  <script src="vendor/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <div class="billing-container">
+    <nav class="sidebar" aria-label="Main navigation">
+      <div class="sidebar-logo">
+        <img src="navImg/logo.png" alt="Store logo" style="width:100%;height:auto;">
+      </div>
+      <ul class="nav-list">
+        <li class="nav-item">
+          <a href="billing.html" title="Billing">
+              <img src="navImg/billing.png" alt="Billing" style="width:56px;height:56px;border-radius:14px;">
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="add_item.html" title="Stock">
+              <img src="navImg/stock.png" alt="Stock" style="width:56px;height:56px;border-radius:14px;">
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="dashboard.html" title="Dashboard">
+              <img src="navImg/dashboard.png" alt="Dashboard" style="width:56px;height:56px;border-radius:14px;">
+          </a>
+        </li>
+        <li class="nav-item active">
+          <a href="settings.html" title="Settings">
+              <img src="navImg/settings.png" alt="Settings" style="width:56px;height:56px;border-radius:14px;">
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <main class="main-content" style="flex:1;padding:28px;">
+      <div class="container">
+    <h1>Shop Information</h1>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"></div>
+
+    <section class="section" style="margin-top:12px">
+      <div class="settings-grid-2">
+        <div>
+          <label>Shop Name *
+            <input id="store-name" type="text" placeholder="My Store">
+          </label>
+        </div>
+        <div>
+          <label>Currency Symbol *
+            <select id="currency" style="width:100%;padding:8px;border:1px solid #cfd8dc;border-radius:4px">
+              <option value="$">$ - USD</option>
+              <option value="₱">₱ - PHP</option>
+              <option value="€">€ - EUR</option>
+              <option value="£">£ - GBP</option>
+              <option value="₹">₹ - INR</option>
+              <option value="¥">¥ - JPY</option>
+              <option value="₩">₩ - KRW</option>
+              <option value="฿">฿ - THB</option>
+              <option value="₫">₫ - VND</option>
+            </select>
+          </label>
+        </div>
+
+        <div style="grid-column:1 / -1">
+          <label>Shop Address
+            <textarea id="store-address" rows="4" style="width:100%;padding:8px;border:1px solid #cfd8dc;border-radius:4px"></textarea>
+          </label>
+        </div>
+
+        <div>
+          <label>Phone Number
+            <input id="phone" type="text" placeholder="09123456789">
+          </label>
+        </div>
+        <div>
+          <label>Email Address
+            <input id="email" type="email" placeholder="info@example.com">
+          </label>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+        <button id="save-store" class="btn primary">Save Shop Settings</button>
+      </div>
+
+      <div id="store-preview" style="margin-top:12px;padding:12px;border-radius:6px;background:#0b1b2b;color:var(--text)"></div>
+    </section>
+
+    <h1 style="margin-top:24px">Admin Security</h1>
+    <section class="section" style="margin-top:12px">
+      <div class="settings-grid-3">
+        <div>
+          <label>Current PIN *
+            <input id="current-pin" type="password" inputmode="numeric" placeholder="Current PIN" autocomplete="off">
+          </label>
+        </div>
+        <div>
+          <label>New PIN *
+            <input id="new-pin" type="password" inputmode="numeric" placeholder="Min 4 characters" autocomplete="off">
+          </label>
+        </div>
+        <div>
+          <label>Confirm New PIN *
+            <input id="confirm-pin" type="password" inputmode="numeric" placeholder="Repeat new PIN" autocomplete="off">
+          </label>
+        </div>
+      </div>
+
+      <div class="settings-actions">
+        <button id="update-pin" class="btn primary">Update Admin PIN</button>
+        <button id="lock-admin" class="btn">Lock Admin Session</button>
+        <button id="reset-db" class="btn" style="border-color:#ff6b6b;color:#ff6b6b;">Reset Database</button>
+      </div>
+    </section>
+
+    <h1 style="margin-top:24px">App &amp; Installation</h1>
+    <section class="section" style="margin-top:12px">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div class="small" id="install-status-text">Install this POS app on your phone or desktop for offline use.</div>
+        <a href="#install-app" id="install-app-link" class="btn primary" style="text-decoration:none;display:inline-block;">Install App</a>
+      </div>
+    </section>
+
+    
+      </div>
+    </main>
+  </div>
+
+  <div id="reset-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reset-modal-title">
+    <div class="modal-card">
+      <h2 id="reset-modal-title">Confirm Database Reset</h2>
+      <p>This will permanently delete all stock items, sales history, and store settings, and reset order/sale IDs back to #1. Enter your Admin PIN to confirm.</p>
+      <label>Admin PIN *
+        <input id="reset-confirm-pin" type="password" inputmode="numeric" placeholder="Enter Admin PIN" autocomplete="off">
+      </label>
+      <div id="reset-modal-error" class="modal-error" role="alert"></div>
+      <div class="modal-actions">
+        <button type="button" id="reset-cancel" class="btn">Cancel</button>
+        <button type="button" id="reset-confirm" class="btn danger">Confirm Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="db.js"></script>
+  <script src="auth.js"></script>
+  <script>window.PosAuth && window.PosAuth.requireAdmin();</script>
+  <script src="settings.js"></script>
+  <script src="pwa.js"></script>
+</body>
+</html>
