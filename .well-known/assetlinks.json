@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.point_of_sale_system_theta.twa",
+        "sha256_cert_fingerprints": ["15:A2:A5:33:F7:D6:20:98:34:74:07:ED:60:CD:B8:E1:50:D7:AA:C0:20:68:8E:BE:4A:B9:CB:FB:91:DD:BD:AF"]
+      }
+    }]
